@@ -1,0 +1,19 @@
+version: '3.8'
+
+services:
+  web-app:
+    build: .             # Собрать образ из текущей папки (там наш Dockerfile)
+    ports:
+      - "8080:5000"      # Проброс портов
+    depends_on:
+      - db               # Запускать только ПОСЛЕ того, как поднимется база
+
+  db:
+    image: postgres:15   # Готовый образ базы данных
+    volumes:
+      - db_data:/var/lib/postgresql/data # Чтобы данные не пропали
+    environment:
+      POSTGRES_PASSWORD: mysecretpassword
+
+volumes:
+  db_data:               # Объявляем "внешний диск" для данных
