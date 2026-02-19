@@ -1,3 +1,4 @@
+
 name: Build and Push to Docker Hub
 
 on:
@@ -24,3 +25,4 @@ jobs:
           push: true
           # ЗАМЕНИ 'dresky2024' на свой логин в Docker Hub ниже, если он другой
           tags: xxnb22/my-first-devops:latest
+
